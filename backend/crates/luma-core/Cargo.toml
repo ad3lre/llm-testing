@@ -1,0 +1,29 @@
+[package]
+name = "luma-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+luma-store.workspace = true
+luma-llm.workspace = true
+luma-tts.workspace = true
+luma-voice.workspace = true
+luma-tools.workspace = true
+
+async-trait.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+bytes.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }
+
+[lints]
+workspace = true

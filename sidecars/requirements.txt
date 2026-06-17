@@ -1,0 +1,8 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+numpy==2.2.2
+setuptools>=69,<81
+requests>=2.31.0
+huggingface_hub>=0.26.0
+faster-whisper>=1.1.0
+chatterbox-tts>=0.1.7

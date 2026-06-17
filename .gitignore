@@ -1,0 +1,39 @@
+# Rust
+/target
+**/target
+Cargo.lock.bak
+
+# Node / frontend
+node_modules
+dist
+.vite
+frontend/.certs/
+
+# Env
+.env
+*.local
+
+# Logs
+*.log
+
+# Models (large local artifacts)
+models/*
+!models/.gitkeep
+!models/README.md
+
+# Recordings / scratch audio
+recordings/
+*.wav.tmp
+
+# Local dev stack PIDs/logs
+.local-stack/
+sidecars/.venv/
+infra/ollama/.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+[package]
+name = "luma-tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+urlencoding = "2"
+
+[lints]
+workspace = true

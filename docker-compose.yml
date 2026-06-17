@@ -1,0 +1,63 @@
+# Luma local development stack.
+# Phase 0/1: Postgres + Redis + Chatterbox sidecar.
+# Phase 2: Asterisk (kept commented out until the voice loop is proven).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: luma-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: luma
+      POSTGRES_PASSWORD: luma
+      POSTGRES_DB: luma
+    ports:
+      - "5432:5432"
+    volumes:
+      - luma-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U luma -d luma"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: luma-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Chatterbox-Turbo TTS sidecar.
+  # Replace `image` with the real Chatterbox image (or a local Dockerfile build)
+  # once chosen. Exposes an HTTP synth endpoint consumed by luma-tts.
+  chatterbox:
+    image: ghcr.io/luma/chatterbox-turbo:latest
+    container_name: luma-chatterbox
+    restart: unless-stopped
+    profiles: ["tts"]
+    ports:
+      - "8001:8001"
+    environment:
+      CHATTERBOX_PORT: "8001"
+    volumes:
+      - ./models:/models:ro
+
+  # --- Phase 2: Telephony (disabled until the voice loop is proven) ---
+  # asterisk:
+  #   image: andrius/asterisk:22-current
+  #   container_name: luma-asterisk
+  #   restart: unless-stopped
+  #   profiles: ["telephony"]
+  #   network_mode: host
+  #   volumes:
+  #     - ./infra/asterisk:/etc/asterisk:ro
+
+volumes:
+  luma-pg:
